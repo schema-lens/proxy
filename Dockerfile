@@ -1,8 +1,9 @@
 FROM nginx/nginx-unprivileged:1.31.11-alpine-slim
 
 USER root
-COPY --chown=0:0 --chmod=444 ./nginx-main.conf /etc/nginx/nginx.conf
-COPY --chown=0:0 --chmod=444 ./nginx.conf /etc/nginx/conf.d/default.conf
+COPY --chown=0:0 --chmod=0444 ./nginx-main.conf /etc/nginx/nginx.conf
+COPY --chown=0:0 --chmod=0444 ./nginx.conf /etc/nginx/conf.d/default.conf
+COPY --chown=0:0 --chmod=0444 ./LICENSE /licenses/LICENSE
 
 RUN rm -rf /docker-entrypoint.d /docker-entrypoint.sh /usr/share/nginx/html \
     && chown -R 0:0 /etc/nginx \
